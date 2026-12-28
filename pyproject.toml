@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nb-output-review"
+version = "0.1.0"
+description = "Find saved notebook outputs that stayed the same after a code edit."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{name = "zhaizhoux"}]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/zhaizhoux/nb-output-review"
+
+[project.scripts]
+nb-output-review = "nb_output_review.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nb_output_review*"]
+
+[tool.setuptools.package-data]
+nb_output_review = ["examples/*.ipynb"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
